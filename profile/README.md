@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://www.thedailyprofiler.com"><b>Website</b></a> &nbsp;·&nbsp;
   <a href="https://www.thedailyprofiler.com/blog"><b>Articles</b></a> &nbsp;·&nbsp;
+  <a href="https://discord.gg/packtradegroup"><b>Discord</b></a> &nbsp;·&nbsp;
   <a href="https://www.youtube.com/@DailyProfiler"><b>YouTube</b></a> &nbsp;·&nbsp;
   <a href="https://x.com/dailyprofilerco"><b>X</b></a> &nbsp;·&nbsp;
   <a href="https://www.instagram.com/the_daily_profiler"><b>Instagram</b></a> &nbsp;·&nbsp;
