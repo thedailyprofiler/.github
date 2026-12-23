@@ -71,26 +71,23 @@ ICONS = {
     "tools": "".join(
         f'<rect x="{i * 10}" y="{66 - h}" width="7" height="{h}" rx="1.5" fill="{YELLOW}"/>' for i, h in enumerate((9, 23, 46, 64, 46, 23, 9))
     ),
-    "pack": f'<g stroke="{YELLOW}" stroke-width="5"><circle cx="34" cy="21" r="12"/><path d="M12 63C12 48 21 41 34 41S56 48 56 63"/>'
-    '<path d="M9 34C3 38 0 44 0 52M59 34C65 38 68 44 68 52" stroke-linecap="round"/></g>',
 }
 
 
 def card(name, title, lines):
-    text = "".join(f'<text x="136" y="{118 + 34 * i}" {FONT} font-size="24" fill="{GREY}">{line}</text>' for i, line in enumerate(lines))
+    text = "".join(f'<text x="32" y="{190 + 32 * i}" {FONT} font-size="23" fill="{GREY}">{line}</text>' for i, line in enumerate(lines))
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" fill="none" role="img" aria-label="{title}">'
-        f'<rect x="1" y="1" width="638" height="198" rx="18" fill="{BLACK}" stroke="{YELLOW}" stroke-opacity=".35" stroke-width="2"/>'
-        f'<g transform="translate(38 52)">{ICONS[name]}</g>'
-        f'<text x="136" y="76" {FONT} font-size="34" font-weight="700" fill="{WHITE}">{title}</text>{text}'
-        f'<path d="M590 54L604 66L590 78" stroke="{YELLOW}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" fill="none" role="img" aria-label="{title}">'
+        f'<rect x="1" y="1" width="398" height="248" rx="18" fill="{BLACK}" stroke="{YELLOW}" stroke-opacity=".35" stroke-width="2"/>'
+        f'<g transform="translate(32 32)">{ICONS[name]}</g>'
+        f'<text x="32" y="150" {FONT} font-size="32" font-weight="700" fill="{WHITE}">{title}</text>{text}'
+        f'<path d="M352 54L366 66L352 78" stroke="{YELLOW}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     )
     (OUT / f"card-{name}.svg").write_text(svg, encoding="utf8", newline="\n")
 
 
 banner("banner", "The Daily Profiler", "Price doesn’t lie.", "Learn to read it.", 360, 18)
 banner("banner-members", "The Daily Profiler member guide", "Member guide", "What we build, where it lives, and who to ask.", 320, 138)
-card("bootcamp", "The Bootcamp", ("Eight phases, from reading live price", "to your own written business plan."))
+card("bootcamp", "The Bootcamp", ("Eight phases, from reading live", "price to your own business plan."))
 card("wargaming", "Wargaming", ("Free live session on YouTube,", "08:30 ET, Monday to Friday."))
-card("tools", "Free tools", ("Calculators and simulators for", "planning risk, with a free account."))
-card("pack", "Pack Trade Group", ("Our partner’s live-trading community,", "with sessions every weekday."))
+card("tools", "Free tools", ("Calculators and simulators for", "risk. You need a free account."))

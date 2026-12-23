@@ -19,10 +19,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.thedailyprofiler.com/bootcamp"><img src="https://raw.githubusercontent.com/thedailyprofiler/.github/main/profile/card-bootcamp.svg" alt="The Bootcamp: eight phases, from reading live price to your own written business plan." width="400"></a>
-  <a href="https://www.youtube.com/@ACTrades/streams"><img src="https://raw.githubusercontent.com/thedailyprofiler/.github/main/profile/card-wargaming.svg" alt="Wargaming: a free live session on YouTube at 08:30 ET, Monday to Friday." width="400"></a>
-  <a href="https://www.thedailyprofiler.com/resources/"><img src="https://raw.githubusercontent.com/thedailyprofiler/.github/main/profile/card-tools.svg" alt="Free tools: calculators and simulators for planning risk, with a free account." width="400"></a>
-  <a href="https://www.thedailyprofiler.com/pack-trade-group"><img src="https://raw.githubusercontent.com/thedailyprofiler/.github/main/profile/card-pack.svg" alt="Pack Trade Group: the live-trading community of our partner company, with sessions every weekday." width="400"></a>
+  <a href="https://www.thedailyprofiler.com/bootcamp"><img src="https://raw.githubusercontent.com/thedailyprofiler/.github/main/profile/card-bootcamp.svg" alt="The Bootcamp: eight phases, from reading live price to your own written business plan." width="262"></a>
+  <a href="https://www.youtube.com/@ACTrades/streams"><img src="https://raw.githubusercontent.com/thedailyprofiler/.github/main/profile/card-wargaming.svg" alt="Wargaming: a free live session on YouTube at 08:30 ET, Monday to Friday." width="262"></a>
+  <a href="https://www.thedailyprofiler.com/resources/"><img src="https://raw.githubusercontent.com/thedailyprofiler/.github/main/profile/card-tools.svg" alt="Free tools: calculators and simulators for planning risk, with a free account." width="262"></a>
 </p>
 
 ### What we build
