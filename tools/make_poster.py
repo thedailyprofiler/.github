@@ -499,19 +499,6 @@ def door(title, side):
     return draw
 
 
-def members(phone):
-    if phone:
-        w, h = 640, 640
-        body = dust(w, h, 12, 5) + mark(320, 140, 0.8) + wordmark(140, 262, 0.265) + text("Member guide", 320, 400, 56, "sora", anchor="middle") + chart(24, 380, 640, 428, 624, 16, 3, 14)
-    else:
-        w, h = 1280, 448
-        body = (
-            dust(w, h, 20, 5) + mark(1060, 132, 0.8) + wordmark(56, 48, 0.3) + text("Member guide", 53, 200, 66, "sora")
-            + text("What we build, where it lives, and who to ask.", 56, 240, 23, "inter", GREY) + chart(36, 800, 1280, 262, 436, 32, 3, 20)
-        )
-    return w, h, body, CHART_CSS + DUST_CSS
-
-
 # ---------------------------------------------------------------- page
 
 LINKS = (
@@ -573,26 +560,30 @@ def write(name, phone, drawn, x0, y0, page, corners, glows):
         f'<g{attr}><rect x="-2" y="-2" width="{w + 4}" height="{h + 4}" fill="{BG}"/>{light}<path d="{grid}" stroke="#fff" stroke-opacity=".035"/>{body}{edge}</g></svg>'
     )
     svg = re.sub(r"(\.\d*?[1-9])0+(?=[^\d])|\.0+(?=[^\d])", lambda m: m[1] or "", svg)
-    (OUT / f"{name}{'-phone' if phone else ''}.svg").write_text(svg, encoding="utf8", newline="\n")
+    path = OUT / f"{name}{'-phone' if phone else ''}.svg"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(svg, encoding="utf8", newline="\n")
     return len(svg)
 
 
-def main():
-    total = {}
+def build(rows, glows):
+    """Draw every slice of a page, wide and for phones. Rows hold (file name, draw function, ...)."""
     for phone in (False, True):
-        page, y0 = (640 if phone else 1280), 0
-        for r, row in enumerate(ROWS):
+        page, y0, total = (640 if phone else 1280), 0, 0
+        for r, row in enumerate(rows):
             x0 = 0
-            for c, (name, draw, _, _) in enumerate(row):
-                corners = ("tl", "tr") if r == 0 else (("bl",) if c == 0 else ("br",)) if r == len(ROWS) - 1 else ()
+            for c, (name, draw, *_) in enumerate(row):
+                corners = ("tl", "tr") if r == 0 else (("bl",) if c == 0 else ("br",)) if r == len(rows) - 1 else ()
                 drawn = draw(phone)
-                total[name, phone] = write(name, phone, drawn, x0, y0, page, corners, GLOWS[phone])
+                total += write(name, phone, drawn, x0, y0, page, corners, glows[phone])
                 x0 += drawn[0]
             assert x0 == page, (name, x0)
             y0 += drawn[1]
-        print("phone" if phone else "wide", "page height", y0)
-        drawn = members(phone)
-        write("members", phone, drawn, 0, 0, page, ("tl", "tr", "bl", "br"), [g for g in GLOWS[phone]][:2])
+        print("phone" if phone else "wide", "height", y0, "KB", total // 1024)
+
+
+def main():
+    build(ROWS, GLOWS)
     html = ""
     for row in ROWS:
         for name, _, url, alt in row:
@@ -607,7 +598,7 @@ def main():
         f"The charts on this page are decoration, not market data. Read the full <a href=\"{SITE}/risk-disclaimer\">risk disclaimer</a>.</sub>\n",
         encoding="utf8", newline="\n",
     )
-    print("total KB: wide", sum(v for k, v in total.items() if not k[1]) // 1024, "phone", sum(v for k, v in total.items() if k[1]) // 1024)
 
 
-main()
+if __name__ == "__main__":
+    main()
